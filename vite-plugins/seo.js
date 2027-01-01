@@ -30,6 +30,7 @@ import {
 import { caseStudies } from '../src/constants/caseStudies.js';
 import { areas } from '../src/constants/home.js';
 import { parts, toPath } from '../src/constants/monogram.js';
+import { figures, heroArt, layers } from './caseArt.js';
 
 const abs = (p) => (/^https?:\/\//.test(p) ? p : `${SITE.url}${p.startsWith('/') ? '' : '/'}${p}`);
 const esc = (s = '') =>
@@ -356,35 +357,25 @@ function buildCaseStudyPage(cs, { cssTags, modified }) {
         ['Where', cs.company],
         ['When', cs.period],
         ['Status', cs.status],
+        ['Built with', cs.stack.join(', ')],
     ].filter(([, value]) => value);
 
-    const sectionHtml = (sec) => `        <section id="${slugify(sec.heading)}" class="cs-section wrap">
+    const sectionHtml = (sec) => `        <section id="${slugify(sec.heading)}" class="cs-section wrap"${sec.bullets ? ' data-wide' : ''}>
             <h2>${esc(sec.heading)}</h2>
-            <div>
-${sec.paragraphs ? sec.paragraphs.map((t) => `                <p class="cs-lead">${esc(t)}</p>`).join('\n') : ''}
 ${
     sec.bullets
-        ? `                <dl class="cs-points">${sec.bullets
+        ? `            <dl class="cs-points">${sec.bullets
               .map((b) => `<div><dt>${esc(b.title)}</dt><dd>${esc(b.text)}</dd></div>`)
               .join('')}</dl>`
-        : ''
+        : `            <div>${sec.paragraphs.map((t) => `<p class="cs-lead">${esc(t)}</p>`).join('')}</div>`
 }
-            </div>
         </section>`;
+    const band = (html) => `        <section class="cs-band" data-project="${cs.slug}"><div class="wrap">${html}</div></section>`;
+    const plain = (html) => `        <section class="cs-plain"><div class="wrap">${html}</div></section>`;
 
-    const diagramHtml = cs.diagram
-        ? `        <section id="diagram" class="cs-diagram" data-project="${cs.slug}">
-            <div class="wrap">
-                <h2>${esc(cs.diagram.title)}</h2>
-                <ol class="cs-map" data-type="${cs.diagram.type}" style="--n:${cs.diagram.items.length}">
-${cs.diagram.items
-    .map((it) => `                    <li><strong>${esc(it.label)}</strong>${it.sub ? `<span>${esc(it.sub)}</span>` : ''}</li>`)
-    .join('\n')}
-                </ol>
-            </div>
-        </section>`
-        : '';
-
+    // Main figure first, then the text with the remaining figures placed between its sections.
+    const [main, ...more] = cs.figures.map((name) => figures[name]());
+    const extra = [...more, ...(cs.layers ? [layers(cs.layers)] : [])];
     const [first, ...rest] = cs.sections;
 
     return `<!doctype html>
@@ -426,36 +417,36 @@ ${
         : ''
 }
             </div>
+        </div>
+        ${heroArt(cs.slug)}
+    </section>
+    <article>
+        <section id="overview" class="cs-open wrap">
+            <div>
+                <h2 class="sr">${esc(first.heading)}</h2>
+${first.paragraphs.map((t) => `                <p>${esc(t)}</p>`).join('\n')}
+                <dl class="cs-numbers">
+${cs.highlights.map((h) => `                    <div><dt>${esc(h.label)}</dt><dd>${esc(h.value)}</dd></div>`).join('\n')}
+                </dl>
+            </div>
             <dl class="cs-facts">
 ${facts.map(([k, v]) => `                <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
             </dl>
-        </div>
-    </section>
-    <article>
+        </section>
+${band(main)}
+${rest.map((sec, i) => sectionHtml(sec) + (extra[i] ? `\n${plain(extra[i])}` : '')).join('\n')}
 ${
     cs.image
-        ? `        <figure class="cs-figure wrap"><img src="${cs.image}" alt="${esc(cs.name)} web app screenshot" width="${cs.imageSize[0]}" height="${cs.imageSize[1]}" decoding="async" /></figure>`
+        ? `        <figure class="cs-figure wrap"><img src="${cs.image}" alt="${esc(cs.name)} web app screenshot" width="${cs.imageSize[0]}" height="${cs.imageSize[1]}" loading="lazy" decoding="async" /></figure>`
         : ''
 }
-${sectionHtml(first)}
-        <section class="cs-section wrap" aria-label="Key numbers">
-            <h2>In numbers</h2>
-            <dl class="cs-numbers">
-${cs.highlights.map((h) => `                <div><dt>${esc(h.label)}</dt><dd>${esc(h.value)}</dd></div>`).join('\n')}
-            </dl>
-        </section>
-${diagramHtml}
-${rest.map(sectionHtml).join('\n')}
-        <section id="stack" class="cs-section wrap">
-            <h2>Built with</h2>
-            <p class="cs-stack">${esc(cs.stack.join(', '))}</p>
-        </section>
     </article>
     <nav aria-label="More case studies" class="cs-next" data-project="${next.slug}">
         <div class="wrap">
             <a href="/projects/${next.slug}/" rel="next"><span>Next project</span><strong>${esc(next.name)}</strong></a>
             <a class="more" href="/projects/${prev.slug}/" rel="prev">Or go back to ${esc(prev.name)}</a>
         </div>
+        ${heroArt(next.slug)}
     </nav>
 </main>
 <footer class="cs-foot">
@@ -552,7 +543,7 @@ export default function seoPlugin() {
                 const cs = m && caseStudies.find((c) => c.slug === m[1]);
                 if (!cs) return next();
                 const html = buildCaseStudyPage(cs, {
-                    cssTags: '    <script type="module">import "/src/index.css";</script>',
+                    cssTags: '    <link rel="stylesheet" href="/src/index.css" />',
                     modified,
                 });
                 res.setHeader('Content-Type', 'text/html');

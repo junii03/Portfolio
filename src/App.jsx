@@ -249,7 +249,7 @@ export default function App() {
                                 <p>A marketplace that connects farmers directly with buyers. I lead development across web, mobile, backend, blockchain and AI. Every handover goes on a ledger, so nobody can quietly rewrite a crop’s history.</p>
                                 <p className="links">
                                     <More href="/projects/farm2fork/">Read the case study</More>
-                                    <More href={byId(3).href}>GitHub</More>
+                                    {byId(3).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
                                 </p>
                             </div>
                         </header>

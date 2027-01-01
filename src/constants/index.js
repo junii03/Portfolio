@@ -190,7 +190,11 @@ export const projects = [
         kind: 'Final Year Project · University of Central Punjab · Apr 2026 – Feb 2027',
         description:
             'Farmer-to-buyer marketplace: NestJS API, Next.js and Flutter apps, a Hyperledger Fabric ledger for payments and supply-chain events, and an AI crop-grading service — plus go-to-market research and pricing strategy.',
-        href: 'https://github.com/Farm2Fork-Project',
+        href: 'https://farm2fork.tech/',
+        links: [
+            { label: 'Website', href: 'https://farm2fork.tech/' },
+            { label: 'GitHub', href: 'https://github.com/Farm2Fork-Project' },
+        ],
         frameworks: ['NestJS', 'Next.js', 'Flutter', 'Hyperledger Fabric', 'FastAPI'],
     },
     {
