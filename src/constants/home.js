@@ -18,7 +18,7 @@ export const areas = [
     { id: 'ai', name: 'Applied AI', tools: ['GPT-4o', 'Whisper', 'ElevenLabs', 'Retrieval pipelines', 'FastAPI'], used: usedIn('oner-education', 'farm2fork') },
     { id: 'data', name: 'Data', tools: ['MongoDB', 'Firestore', 'Redis', 'Hyperledger Fabric'], used: usedIn('leklok-backend', 'farm2fork', 'banking-system') },
     { id: 'web', name: 'Web', tools: ['React', 'Next.js', 'TypeScript', 'GraphQL', 'Tailwind CSS'], used: usedIn('scorehub', 'farm2fork', 'banking-system', 'zakis-essence') },
-    { id: 'delivery', name: 'Delivery', tools: ['GitHub Actions', 'Docker (learning)', 'App Store releases', 'Play Store releases'], used: usedIn('scorehub', 'leklok-backend', 'oner-education') },
+    { id: 'delivery', name: 'Delivery', tools: ['GitHub Actions', 'Docker', 'App Store releases', 'Play Store releases'], used: usedIn('scorehub', 'leklok-backend', 'oner-education') },
 ];
 
 // ScoreHub's published base points: https://scorehubapp.com/how-scorehub-points-work

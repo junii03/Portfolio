@@ -256,7 +256,7 @@ export default function App() {
                         <img src={SITE.portrait} alt={about.portraitAlt} width="460" height="460" loading="lazy" />
                         <div className="about-text">
                             <h2>{about.headline}</h2>
-                            <p>{about.paragraphs[1]}</p>
+                            {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
                         </div>
                     </div>
                     <div className="wrap jobs">

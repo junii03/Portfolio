@@ -261,7 +261,7 @@ ${areas.map((a) => `<h3>${esc(a.name)}</h3><p>${esc(a.tools.join(', '))}</p><p>U
 </section>
 <section id="about"><h2>${esc(about.headline)}</h2>
 <img src="${SITE.portrait}" alt="${esc(about.portraitAlt)}" width="460" height="460" loading="lazy" decoding="async" />
-<p>${esc(about.paragraphs[1])}</p>
+${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${experience
     .map((e) => `<article><h3>${esc(e.role)}, ${esc(e.company)}</h3><p>${esc(e.period)}</p>${li(e.points)}</article>`)
     .join('\n')}

@@ -4,7 +4,7 @@ export { SITE, socials, sameAs } from './site.js';
 
 export const hero = {
     title: 'Junaid Afzal',
-    text: 'I build software that people use: mobile apps, backend systems and applied AI. Based in Lahore, Pakistan.',
+    text: 'I build mobile apps and the systems behind them, from a football game with more than 50,000 players to a student app used in 60+ countries.',
 };
 
 // Used for structured data (JSON-LD service catalogue) only.
@@ -81,7 +81,7 @@ export const servicesData = [
             },
             {
                 title: 'CI/CD',
-                description: '(GitHub Actions, automated builds, Docker — learning)',
+                description: '(GitHub Actions, automated builds, Docker)',
             },
         ],
     },
@@ -90,8 +90,8 @@ export const servicesData = [
 export const about = {
     headline: 'I like owning a feature from the first sketch to the release.',
     paragraphs: [
-        'I’m a software engineer, building cross-platform mobile apps and backend systems professionally since 2024. I work across the stack — Flutter and React Native on the client; NestJS microservices, REST APIs and CI/CD on the server.',
-        'I lead mobile and backend workstreams of 5–8 member teams, coordinate with web developers and mentor junior engineers. Alongside work I’m completing my BS in Software Engineering at the University of Central Punjab (CGPA 3.92), teaching Programming Fundamentals as a teaching assistant, and going deeper into DevOps and distributed systems.',
+        'I’m a software engineer in Lahore, working professionally since 2024. I build Flutter and React Native apps, and the NestJS services, APIs and release pipelines behind them.',
+        'At Astute Technologies I lead mobile and backend work in teams of five to eight, and mentor junior developers. As a freelancer I lead the ScoreHub app. I’ve done this alongside a BS in Software Engineering at the University of Central Punjab, and I graduate in February 2027.',
     ],
     portraitAlt: 'Portrait of Junaid Afzal, software engineer based in Lahore, Pakistan',
 };
@@ -249,7 +249,7 @@ export const skills = [
     { group: 'Databases', items: ['MongoDB', 'Firebase Firestore', 'Redis'] },
     { group: 'AI & Integrations', items: ['OpenAI GPT-4o', 'Whisper STT', 'ElevenLabs TTS', 'RAG pipelines', 'FFmpeg'] },
     { group: 'Web3', items: ['Solana wallet integration', 'Hyperledger Fabric'] },
-    { group: 'DevOps & Tooling', items: ['GitHub Actions (CI/CD)', 'Git', 'Docker (learning)', 'Postman', 'Figma', 'Android Studio', 'Xcode'] },
+    { group: 'DevOps & Tooling', items: ['GitHub Actions (CI/CD)', 'Git', 'Docker', 'Postman', 'Figma', 'Android Studio', 'Xcode'] },
     { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Dart', 'C++', 'C'] },
 ];
 
@@ -271,6 +271,6 @@ export const education = {
 
 export const certifications = [
     'Object-Oriented Programming Specialization — Coursera',
-    'DevOps & CI/CD — in progress (7th-semester coursework)',
+    'DevOps & CI/CD (university coursework)',
     'Volunteer, Rizq UCP Chapter — organized a community Iftar program, Ramzan 2025',
 ];

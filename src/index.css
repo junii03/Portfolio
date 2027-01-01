@@ -250,7 +250,9 @@ main { position: relative; z-index: 1; }
 .about-grid { display: grid; grid-template-columns: 4fr 8fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
 .about-grid img { width: 100%; max-width: 28.75rem; }
 .about h2 { font-size: clamp(2.25rem, 5vw, 4.75rem); }
-.about-text p { margin-top: 1.75rem; font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); max-width: 38em; }
+.about-text p + p { margin-top: 1rem; }
+.about-text h2 + p { margin-top: 1.75rem; }
+.about-text p { font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); max-width: 38em; }
 .jobs { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .jobs details { border-top: 1px solid var(--carbon); }
 .jobs details:last-child { border-bottom: 1px solid var(--carbon); }
