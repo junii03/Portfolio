@@ -9,6 +9,7 @@ export default class SceneBoundary extends Component {
     }
 
     componentDidCatch(error) {
+        this.props.onFail?.();
         if (import.meta.env.DEV) console.warn('[Hero 3D scene disabled]', error);
     }
 

@@ -1,6 +1,6 @@
 # Junaid Afzal — Portfolio
 
-Live: <https://junaid.is-a.dev/> · React 19 + Vite 7 + Tailwind 4 + GSAP + Lenis + react-three-fiber.
+Live: <https://junaid.is-a.dev/> · React 19 + Vite 7 + plain CSS + Lenis + react-three-fiber.
 
 ```bash
 npm install
@@ -14,8 +14,14 @@ npm run preview
 | What | Where |
 | --- | --- |
 | Domain, title, description, contact details, verification tokens | `src/constants/site.js` |
-| All page copy (hero, services, experience, projects, skills, education) | `src/constants/index.js` |
-| Section UI | `src/sections/*` |
+| Main copy (hero, about, experience, projects, skills, education) | `src/constants/index.js` |
+| Skills list and demo sample data | `src/constants/home.js` |
+| Case-study content | `src/constants/caseStudies.js` |
+| Monogram shape (3D, flat SVG and nav mark) | `src/constants/monogram.js` |
+| Homepage sections | `src/App.jsx` |
+| 3D monogram, project demos | `src/components/Monogram.jsx`, `src/components/Demos.jsx` |
+| All styles, including per-project colours (`[data-project]`) | `src/index.css` |
+| Case-study page template | `vite-plugins/seo.js` |
 | SEO generation (meta, JSON-LD, prerendered HTML, sitemap, robots, llms.txt) | `vite-plugins/seo.js` |
 | Cache + security headers (Vercel) | `vercel.json` |
 | IndexNow ping (production deploys only) | `scripts/indexnow.mjs` |
@@ -43,10 +49,9 @@ no-JS HTML snapshot and `llms.txt` are all generated from it.
 ## Résumé PDF
 
 Export your résumé to `public/Junaid_Afzal_Resume.pdf` and set `resume: '/Junaid_Afzal_Resume.pdf'` in
-`src/constants/site.js` — the hero, stack, contact, sitemap-adjacent `llms.txt` links appear automatically.
+`src/constants/site.js` — the contact section and `llms.txt` links appear automatically.
 
 ## Assets
 
-Original, un-optimised images and the original 18 MB `Planet.glb` are kept locally in
-`assets-src/` (git-ignored). Shipped versions are WebP images and a meshopt/WebP-compressed
-model (`public/models/Planet.glb`, ~1.6 MB).
+Shipped images are WebP. Original, un-optimised images are kept locally in `assets-src/` (git-ignored).
+The 3D monogram is generated in code, so there is no model file to maintain.

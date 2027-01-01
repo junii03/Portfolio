@@ -3,17 +3,11 @@
 export { SITE, socials, sameAs } from './site.js';
 
 export const hero = {
-    subtitle: 'Mobile & Full-Stack · Lahore',
     title: 'Junaid Afzal',
-    text: 'Software engineer shipping Flutter, React Native & NestJS\nfrom architecture to production —\nwith AI and real-time features built in',
+    text: 'I build mobile apps and the systems behind them, from a football game with more than 50,000 players to a student app used in 60+ countries.',
 };
 
-export const servicesIntro = {
-    subtitle: 'Behind Every Click, There’s Code',
-    title: 'Services',
-    text: 'From mobile apps to microservices,\nI build products that are fast, reliable\nand ready for real users.',
-};
-
+// Used for structured data (JSON-LD service catalogue) only.
 export const servicesData = [
     {
         title: 'Cross-Platform Mobile Apps',
@@ -87,36 +81,34 @@ export const servicesData = [
             },
             {
                 title: 'CI/CD',
-                description: '(GitHub Actions, automated builds, Docker — learning)',
+                description: '(GitHub Actions, automated builds, Docker)',
             },
         ],
     },
 ];
 
 export const about = {
-    subtitle: 'Crafted with purpose, Engineered to perform',
-    title: 'About',
-    text: 'Owning features end-to-end —\nfrom system design to deployment',
+    headline: 'I like owning a feature from the first sketch to the release.',
     paragraphs: [
-        'I’m a software engineer with 1.5+ years of professional experience building cross-platform mobile apps and backend systems. I work across the stack — Flutter and React Native on the client; NestJS microservices, REST APIs and CI/CD on the server.',
-        'I lead mobile and backend workstreams of 5–8 member teams, coordinate with web developers and mentor junior engineers. Alongside work I’m completing my BS in Software Engineering at the University of Central Punjab (CGPA 3.92), teaching Programming Fundamentals as a teaching assistant, and going deeper into DevOps and distributed systems.',
+        'I’m a software engineer in Lahore, working professionally since 2024. I build Flutter and React Native apps, and the NestJS services, APIs and release pipelines behind them.',
+        'At Astute Technologies I lead mobile and backend work in teams of five to eight, and mentor junior developers. As a freelancer I lead the ScoreHub app. I’ve done this alongside a BS in Software Engineering at the University of Central Punjab, and I graduate in February 2027.',
     ],
     portraitAlt: 'Portrait of Junaid Afzal, software engineer based in Lahore, Pakistan',
-    stats: [
-        { value: 1.5, decimals: 1, suffix: '+', label: 'Years professional experience' },
-        { value: 6, suffix: '+', label: 'Production apps shipped' },
-        { value: 60, suffix: '+', label: 'Countries served by Oner Education' },
-        { value: 3.92, decimals: 2, label: 'CGPA · BS Software Engineering' },
-    ],
-};
-
-export const experienceIntro = {
-    subtitle: 'Shipping on mobile, backend and AI',
-    title: 'Experience',
-    text: 'Where I’ve built, led\nand shipped real products.',
 };
 
 export const experience = [
+    {
+        company: 'Freelance',
+        role: 'Lead Mobile Developer, ScoreHub',
+        period: 'Jan 2026 – Present',
+        current: true,
+        stack: ['React Native', 'Next.js', 'TypeScript', 'GraphQL', 'Socket.IO', 'Firebase'],
+        points: [
+            'Lead the mobile app for a football prediction game, live on iOS and Android: React Native with GraphQL and live scores over sockets, in ten languages.',
+            'Build features across predictions, leaderboards, groups, rewards and notifications, and prepare store releases.',
+            'Since June 2026, also build its Next.js website, which shares the same GraphQL API and live updates.',
+        ],
+    },
     {
         company: 'Astute Technologies',
         role: 'Software Engineer · Cross-Platform Mobile App Developer',
@@ -126,7 +118,6 @@ export const experience = [
         points: [
             'Led mobile and backend workstreams of 5–8 member teams — regular syncs with web developers, feature handoffs and mentoring junior developers.',
             'Built and maintained 4+ production Flutter apps with Riverpod, Firebase (Auth, Firestore, Cloud Messaging) and secure REST integrations with token-refresh handling.',
-            'Currently leading development of a large-scale React Native application (NDA — details available on request).',
             'Owned the Leklok v2 backend end-to-end: 3 NestJS microservices, a weight-based recommendation algorithm, an ads pipeline and a guest flow on MongoDB, with GitHub Actions CI/CD for builds and deployment.',
             'Modernized the legacy Oner Education Flutter app (60+ countries) and solo-built its AI interview grader (Whisper + GPT-4o) and RAG recommendation chatbot — while shipping 6+ production apps.',
         ],
@@ -154,16 +145,25 @@ export const experience = [
     },
 ];
 
-export const worksIntro = {
-    subtitle: 'Logic meets Aesthetics, Seamlessly',
-    title: 'Works',
-    text: 'Selected projects across mobile, backend,\nAI and web — shipped, live and in progress.',
-};
-
 // `caseStudy` links the row to /projects/<slug>/ (see caseStudies.js); `href` is the external link.
 // `href` is optional — rows without one render as non-clickable (employer / academic work).
 // `image` is optional — rows without one simply show no hover preview.
 export const projects = [
+    {
+        id: 9,
+        name: 'ScoreHub',
+        caseStudy: 'scorehub',
+        kind: 'Football prediction game · Web, iOS and Android',
+        description:
+            'A free football prediction game on web, iOS and Android, in ten languages. I lead the React Native app and work across the Next.js site: predictions, live scores, leaderboards, groups and rewards.',
+        href: 'https://scorehubapp.com/',
+        links: [
+            { label: 'Website', href: 'https://scorehubapp.com/' },
+            { label: 'App Store', href: 'https://apps.apple.com/app/id6754560432' },
+            { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.scorehub' },
+        ],
+        frameworks: ['React Native', 'Next.js', 'TypeScript', 'GraphQL', 'Socket.IO', 'Firebase'],
+    },
     {
         id: 1,
         name: 'Oner Education',
@@ -190,7 +190,11 @@ export const projects = [
         kind: 'Final Year Project · University of Central Punjab · Apr 2026 – Feb 2027',
         description:
             'Farmer-to-buyer marketplace: NestJS API, Next.js and Flutter apps, a Hyperledger Fabric ledger for payments and supply-chain events, and an AI crop-grading service — plus go-to-market research and pricing strategy.',
-        href: 'https://github.com/Farm2Fork-Project',
+        href: 'https://farm2fork.tech/',
+        links: [
+            { label: 'Website', href: 'https://farm2fork.tech/' },
+            { label: 'GitHub', href: 'https://github.com/Farm2Fork-Project' },
+        ],
         frameworks: ['NestJS', 'Next.js', 'Flutter', 'Hyperledger Fabric', 'FastAPI'],
     },
     {
@@ -207,7 +211,7 @@ export const projects = [
     },
     {
         id: 5,
-        name: 'Scents E-commerce',
+        name: 'Zaki’s Essence',
         kind: 'Online fragrance store',
         description:
             'A sleek online fragrance store with a user-friendly interface and an integrated admin panel.',
@@ -230,21 +234,14 @@ export const projects = [
     {
         id: 8,
         name: 'Connecting Seafarer App',
-        kind: 'Maritime community · Google Play',
+        kind: 'Maritime community',
         description:
             'A global platform connecting seafarers and shipping entities with real-time communication and community tools.',
-        href: 'https://play.google.com/store/apps/details?id=com.marinoft.connecting_seafarer',
         image: '/assets/projects/connecting-seafarer.webp',
         imageSize: [1600, 900],
         frameworks: ['Flutter', 'WebSockets', 'FCM'],
     },
 ];
-
-export const stackIntro = {
-    subtitle: 'Tools I reach for',
-    title: 'Stack',
-    text: 'The languages, frameworks and platforms\nbehind the work — plus where I studied.',
-};
 
 export const skills = [
     { group: 'Mobile', items: ['Flutter (Dart)', 'React Native (TypeScript)', 'Riverpod', 'Provider', 'Firebase', 'LiveKit', 'RevenueCat'] },
@@ -252,7 +249,7 @@ export const skills = [
     { group: 'Databases', items: ['MongoDB', 'Firebase Firestore', 'Redis'] },
     { group: 'AI & Integrations', items: ['OpenAI GPT-4o', 'Whisper STT', 'ElevenLabs TTS', 'RAG pipelines', 'FFmpeg'] },
     { group: 'Web3', items: ['Solana wallet integration', 'Hyperledger Fabric'] },
-    { group: 'DevOps & Tooling', items: ['GitHub Actions (CI/CD)', 'Git', 'Docker (learning)', 'Postman', 'Figma', 'Android Studio', 'Xcode'] },
+    { group: 'DevOps & Tooling', items: ['GitHub Actions (CI/CD)', 'Git', 'Docker', 'Postman', 'Figma', 'Android Studio', 'Xcode'] },
     { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Dart', 'C++', 'C'] },
 ];
 
@@ -274,12 +271,6 @@ export const education = {
 
 export const certifications = [
     'Object-Oriented Programming Specialization — Coursera',
-    'DevOps & CI/CD — in progress (7th-semester coursework)',
+    'DevOps & CI/CD (university coursework)',
     'Volunteer, Rizq UCP Chapter — organized a community Iftar program, Ramzan 2025',
 ];
-
-export const contactIntro = {
-    subtitle: 'Ideas into Code, Conversations into Collaboration',
-    title: 'Contact',
-    text: 'Have a project, an idea, or just want to connect?\nMy inbox is always open. Let’s talk.',
-};

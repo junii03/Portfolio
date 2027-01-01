@@ -34,8 +34,8 @@ export const SITE = {
     phone: '+92 303 8455524',
     phoneE164: '+923038455524',
     location: { city: 'Lahore', region: 'Punjab', country: 'Pakistan', countryCode: 'PK' },
-    themeColor: '#e5e5e0',
-    themeColorDark: '#000000',
+    themeColor: '#f2f1eb',
+    themeColorDark: '#f2f1eb',
     // Files in /public
     portrait: '/images/junaid-afzal.jpeg',
     ogImage: '/og-image.png',

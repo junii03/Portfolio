@@ -3,12 +3,75 @@
 // add real challenges, decisions and results here to make each page richer.
 //
 // Shape:
-//   highlights  — big-number callouts under the hero
-//   diagram     — { type: 'flow' | 'tiles', title, items: [{ label, sub? }] }
+//   highlights  — key numbers, listed with the project facts
+//   figures     — drawn figures from vite-plugins/caseArt.js, by name: the first is the main one,
+//                 shown in the project's colours; the rest follow the sections
+//   layers      — { title, rows: [[{ label, sub, wide? }]] }, system map from top to bottom
 //   sections    — { heading, paragraphs?, bullets?: [{ title, text }] }
-//   image       — optional screenshot shown in a browser frame (+ imageSize)
+//   image       — optional wide screenshot (+ imageSize)
 
 export const caseStudies = [
+    {
+        slug: 'scorehub',
+        name: 'ScoreHub',
+        headline: 'Leading the React Native app behind a free football prediction game',
+        title: 'ScoreHub Case Study: React Native & Next.js',
+        description:
+            'How I lead the ScoreHub mobile app in React Native and build its Next.js website: football predictions, live scores, leaderboards and groups in ten languages.',
+        kind: 'Football prediction game · web, iOS and Android',
+        status: 'Live on web, iOS and Android',
+        role: 'Lead mobile developer · web developer',
+        period: 'Jan 2026 – Present',
+        stack: ['React Native', 'Next.js', 'React', 'TypeScript', 'GraphQL (Apollo)', 'Socket.IO', 'Redux Toolkit', 'Reanimated', 'Skia', 'Firebase', 'RevenueCat', 'Tailwind CSS'],
+        keywords: ['React Native lead', 'football prediction app', 'live scores', 'GraphQL', 'Socket.IO', 'Next.js', 'localization'],
+        links: [
+            { label: 'Visit the website', href: 'https://scorehubapp.com/' },
+            { label: 'App Store', href: 'https://apps.apple.com/app/id6754560432' },
+            { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.scorehub' },
+        ],
+        highlights: [
+            { value: '50K+', label: 'Players, from the ScoreHub website' },
+            { value: '45+', label: 'Football leagues covered' },
+            { value: '10', label: 'App languages, including Arabic' },
+        ],
+        figures: ['match', 'languages'],
+        sections: [
+            {
+                heading: 'Overview',
+                paragraphs: [
+                    'ScoreHub is a free football prediction game. Players call what will happen in a match, earn points when they are right, and climb leaderboards against friends and fans around the world. There is no betting and no money at stake.',
+                    'I have led the mobile app since January 2026. It reached the App Store that May. In June I started building the website too.',
+                ],
+            },
+            {
+                heading: 'What I work on',
+                bullets: [
+                    {
+                        title: 'Predictions and live scores',
+                        text: 'The flow for building a stack of predictions, and the match screens that follow it with scores, events, line-ups and statistics updating live over sockets.',
+                    },
+                    {
+                        title: 'Leaderboards, groups and rewards',
+                        text: 'Global and league rankings, private groups for friends and communities, and the tokens and badges players earn along the way.',
+                    },
+                    {
+                        title: 'Ten languages',
+                        text: 'English, Spanish, Portuguese, French, German, Italian, Turkish, Croatian, Bulgarian and Arabic, which also reads right to left.',
+                    },
+                    {
+                        title: 'Releases and upkeep',
+                        text: 'Store releases on both platforms, onboarding, notifications, in-app purchases and a dark theme, while keeping the app on current React Native versions.',
+                    },
+                ],
+            },
+            {
+                heading: 'On the web',
+                paragraphs: [
+                    'The website is a Next.js app that shares its GraphQL API, live updates and sign-in with the mobile app. I build features on both, so a player finds the same game wherever they open it.',
+                ],
+            },
+        ],
+    },
     {
         slug: 'oner-education',
         name: 'Oner Education',
@@ -31,16 +94,7 @@ export const caseStudies = [
             { value: '3', label: 'Interview types: job, scholarship, IELTS' },
             { value: '2', label: 'AI features, built solo' },
         ],
-        diagram: {
-            type: 'flow',
-            title: 'The AI interview pipeline',
-            items: [
-                { label: 'Record', sub: 'Job · scholarship · IELTS interview audio' },
-                { label: 'Transcribe', sub: 'Whisper STT' },
-                { label: 'Grade', sub: 'GPT-4o — scores, summaries, improvement suggestions' },
-                { label: 'Report', sub: 'Structured report for the user' },
-            ],
-        },
+        figures: ['answer'],
         sections: [
             {
                 heading: 'Overview',
@@ -99,14 +153,17 @@ export const caseStudies = [
             { value: '15+', label: 'REST endpoints from scratch' },
             { value: '5–8', label: 'Person teams led' },
         ],
-        diagram: {
-            type: 'tiles',
-            title: 'Service map',
-            items: [
-                { label: 'Main backend', sub: 'NestJS microservice' },
-                { label: 'Gift wallet system', sub: 'NestJS microservice' },
-                { label: 'User verification', sub: 'NestJS microservice' },
-                { label: 'MongoDB', sub: 'Data layer' },
+        figures: ['ranking'],
+        layers: {
+            title: 'Three services, one database',
+            rows: [
+                [{ label: 'The app', sub: 'Signed-in listeners and guests, through 15+ REST endpoints' }],
+                [
+                    { label: 'Main backend', sub: 'NestJS service', wide: 2 },
+                    { label: 'Gift wallet', sub: 'NestJS service' },
+                    { label: 'User verification', sub: 'NestJS service' },
+                ],
+                [{ label: 'MongoDB', sub: 'Shared data layer' }],
             ],
         },
         sections: [
@@ -159,7 +216,7 @@ export const caseStudies = [
         description:
             'Final-year project: a farm-to-buyer marketplace with a NestJS API, Next.js and Flutter apps, a Hyperledger Fabric ledger and an AI crop-grading service.',
         kind: 'Final Year Project',
-        status: 'In progress · expected Feb 2027',
+        status: 'Live in pilot · completes Feb 2027',
         company: 'University of Central Punjab',
         role: 'Lead developer across web, backend, mobile, blockchain and AI',
         period: 'Apr 2026 – Feb 2027',
@@ -177,21 +234,28 @@ export const caseStudies = [
             'Docker',
         ],
         keywords: ['Hyperledger Fabric', 'agri marketplace', 'crop quality grading', 'NestJS', 'Flutter', 'final year project'],
-        links: [{ label: 'View on GitHub', href: 'https://github.com/Farm2Fork-Project' }],
+        links: [
+            { label: 'Visit the website', href: 'https://farm2fork.tech/' },
+            { label: 'View on GitHub', href: 'https://github.com/Farm2Fork-Project' },
+        ],
         highlights: [
             { value: '5', label: 'Repositories: web, backend, mobile, blockchain, AI' },
             { value: '4', label: 'Crops graded: wheat, rice, mango, maize' },
             { value: 'A–D', label: 'Quality grade scale' },
         ],
-        diagram: {
-            type: 'tiles',
-            title: 'System map',
-            items: [
-                { label: 'Web', sub: 'Next.js · TypeScript' },
-                { label: 'Backend', sub: 'NestJS · MongoDB · Redis' },
-                { label: 'Mobile', sub: 'Flutter · Google Maps · FCM' },
-                { label: 'Blockchain', sub: 'Hyperledger Fabric · Go chaincode' },
-                { label: 'AI', sub: 'FastAPI · EfficientNet-B0' },
+        figures: ['grading'],
+        layers: {
+            title: 'Five repositories, one system',
+            rows: [
+                [
+                    { label: 'Web', sub: 'Next.js, for buyers, farmers and transporters' },
+                    { label: 'Mobile', sub: 'Flutter, with Google Maps and push notifications' },
+                ],
+                [{ label: 'Backend', sub: 'NestJS with MongoDB and Redis' }],
+                [
+                    { label: 'Blockchain', sub: 'Hyperledger Fabric with Go chaincode' },
+                    { label: 'AI', sub: 'FastAPI with EfficientNet-B0' },
+                ],
             ],
         },
         sections: [
@@ -277,14 +341,16 @@ export const caseStudies = [
             { value: '5', label: 'Account types' },
             { value: '2', label: 'Client apps on one API' },
         ],
-        diagram: {
-            type: 'tiles',
-            title: 'How it fits together',
-            items: [
-                { label: 'React web app', sub: 'Vite · Tailwind CSS' },
-                { label: 'Expo mobile app', sub: 'React Native · NativeWind' },
-                { label: 'Express API', sub: 'JWT · Socket.IO · Swagger' },
-                { label: 'MongoDB + Redis', sub: 'Data and caching' },
+        figures: ['gates'],
+        layers: {
+            title: 'Two apps, one API',
+            rows: [
+                [
+                    { label: 'Web app', sub: 'React, Vite and Tailwind CSS' },
+                    { label: 'Mobile app', sub: 'Expo, React Native and NativeWind' },
+                ],
+                [{ label: 'Express API', sub: 'JWT, Socket.IO and Swagger' }],
+                [{ label: 'MongoDB', sub: 'Accounts, cards, loans and audit log', wide: 2 }, { label: 'Redis', sub: 'Caching and revoked tokens' }],
             ],
         },
         sections: [

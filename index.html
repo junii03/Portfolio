@@ -18,8 +18,10 @@
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- Critical fonts (the 3D model is intentionally NOT preloaded: it loads lazily after first paint) -->
-    <link rel="preload" href="/fonts/amiamie/woff2/Amiamie-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/amiamie/woff2/Amiamie-Black.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/amiamie/woff2/Amiamie-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/src/index.css" />
 
     <style>
         /* Prerendered content for crawlers/no-JS: hidden visually, replaced by React on mount. */
@@ -31,6 +33,8 @@
             clip-path: inset(50%);
             white-space: nowrap;
         }
+        /* Arriving on /#work: do not flash the hero before React scrolls to the section. */
+        body:has(.seo-snapshot :target) .shell { visibility: hidden; }
     </style>
     <noscript>
         <style>
