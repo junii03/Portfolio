@@ -79,7 +79,7 @@ function Stage({ activeRef }) {
         const seen = new Set();
         const update = () => {
             setRunning(seen.size > 0 && !document.hidden);
-            if (seen.size) setDark(seen.has('contact'));
+            if (seen.size) setDark(!seen.has('top'));
         };
         const io = new IntersectionObserver((entries) => {
             entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
@@ -103,38 +103,46 @@ function Stage({ activeRef }) {
     );
 }
 
+/** One screen per area. While it is centred, its part of the monogram breaks out behind it (Monogram.jsx). */
 function Skills({ activeRef }) {
-    const [active, setActive] = useState('mobile');
-    useEffect(() => { activeRef.current = active; }, [active, activeRef]);
+    const list = useRef(null);
+    useEffect(() => {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(({ isIntersecting, target }) => {
+                if (isIntersecting) activeRef.current = target.dataset.part;
+                else if (activeRef.current === target.dataset.part) activeRef.current = null;
+            });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+        [...list.current.children].forEach((el) => io.observe(el));
+        return () => io.disconnect();
+    }, [activeRef]);
+
     return (
-        <section id="skills" className="skills wrap">
-            <div className="skills-list">
+        <section id="skills" className="skills">
+            <header className="wrap">
                 <h2>What I work with</h2>
-                <ul>
-                    {areas.map((a) => {
-                        const open = a.id === active;
-                        return (
-                            <li key={a.id} data-open={open}>
-                                <h3>
-                                    <button type="button" aria-expanded={open} aria-controls={`area-${a.id}`} onClick={() => setActive(a.id)}>{a.name}</button>
-                                </h3>
-                                <div id={`area-${a.id}`} className="fold" inert={!open}>
-                                    <div>
-                                        <p>{a.tools}</p>
-                                        <p className="used">Used in {a.used}</p>
-                                    </div>
-                                </div>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </div>
+                <p className="links">{areas.map((a) => <a key={a.id} className="more" href={`#area-${a.id}`}>{a.name}</a>)}</p>
+            </header>
+            <ul ref={list}>
+                {areas.map((a) => (
+                    <li key={a.id} id={`area-${a.id}`} className="area" data-part={a.id}>
+                        <div className="wrap area-in">
+                            <h3>{a.name}</h3>
+                            <ul className="tools">{a.tools.map((t, i) => <li key={t} style={{ '--n': i }}>{t}</li>)}</ul>
+                            <p className="used">
+                                <span>Used in</span>
+                                {a.used.map((u) => <a key={u.slug} href={u.href} data-project={u.slug}>{u.name}</a>)}
+                            </p>
+                        </div>
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 }
 
 export default function App() {
-    const activeRef = useRef('mobile');
+    const activeRef = useRef(null);
 
     useLayoutEffect(() => {
         if (drawnSince === null) return;

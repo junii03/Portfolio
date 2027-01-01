@@ -49,7 +49,7 @@ const Banknote = () => (
     </Art>
 );
 
-/* Scents: fragrance leaving the bottle */
+/* Zaki’s Essence: fragrance leaving the bottle */
 const Fragrance = () => (
     <Art>
         {[640, 520, 410, 310, 220, 140].map((r, i) => <circle key={r} className="scent" cx="750" cy="150" r={r} style={{ '--i': i }} />)}
@@ -64,7 +64,7 @@ const panels = [
     { id: 7, slug: 'shippacks', name: 'Shippacks', art: <City />, link: 'Google Play' },
     { id: 8, slug: 'seafarer', name: 'Connecting Seafarer', art: <Sea /> },
     { id: 4, slug: 'banking-system', name: 'HBL Banking', art: <Banknote />, link: 'GitHub' },
-    { id: 5, slug: 'scents', name: 'Scents', art: <Fragrance />, link: 'Visit the store' },
+    { id: 5, slug: 'zakis-essence', name: 'Zaki’s Essence', art: <Fragrance />, link: 'Visit the store' },
 ];
 
 export default function OtherWork() {
@@ -77,7 +77,7 @@ export default function OtherWork() {
                 {panels.map(({ id, slug, name, art, link }) => {
                     const p = projects.find((x) => x.id === id);
                     return (
-                        <li key={id} className="panel" data-project={slug}>
+                        <li id={slug} key={id} className="panel" data-project={slug}>
                             <div className="panel-pin">
                                 <div className="wrap panel-text">
                                     <h3>{name}</h3>

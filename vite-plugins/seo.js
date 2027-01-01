@@ -257,7 +257,7 @@ ${projects
     .join('\n')}
 </section>
 <section id="skills"><h2>What I work with</h2>
-${areas.map((a) => `<h3>${esc(a.name)}</h3><p>${esc(a.tools)}</p><p>Used in ${esc(a.used)}</p>`).join('\n')}
+${areas.map((a) => `<h3>${esc(a.name)}</h3><p>${esc(a.tools.join(', '))}</p><p>Used in ${esc(a.used.map((u) => u.name).join(', '))}</p>`).join('\n')}
 </section>
 <section id="about"><h2>${esc(about.headline)}</h2>
 <img src="${SITE.portrait}" alt="${esc(about.portraitAlt)}" width="460" height="460" loading="lazy" decoding="async" />

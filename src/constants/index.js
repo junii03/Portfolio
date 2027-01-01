@@ -211,7 +211,7 @@ export const projects = [
     },
     {
         id: 5,
-        name: 'Scents E-commerce',
+        name: 'Zaki’s Essence',
         kind: 'Online fragrance store',
         description:
             'A sleek online fragrance store with a user-friendly interface and an integrated admin panel.',

@@ -1,12 +1,24 @@
 // Copy for the homepage's interactive parts. Facts match index.js; interview, posts and events
 // are invented demo data, labelled as such on the page. `areas` ids match monogram.js parts.
+const work = {
+    scorehub: { name: 'ScoreHub', href: '/projects/scorehub/' },
+    'oner-education': { name: 'Oner Education', href: '/projects/oner-education/' },
+    'leklok-backend': { name: 'Leklok', href: '/projects/leklok-backend/' },
+    farm2fork: { name: 'Farm2Fork', href: '/projects/farm2fork/' },
+    'banking-system': { name: 'HBL Banking', href: '/projects/banking-system/' },
+    shippacks: { name: 'Shippacks', href: '#shippacks' },
+    seafarer: { name: 'Connecting Seafarer', href: '#seafarer' },
+    'zakis-essence': { name: 'Zaki’s Essence', href: '#zakis-essence' },
+};
+const usedIn = (...slugs) => slugs.map((slug) => ({ slug, ...work[slug] }));
+
 export const areas = [
-    { id: 'mobile', name: 'Mobile', tools: 'Flutter, React Native, Riverpod, Firebase, LiveKit, RevenueCat', used: 'ScoreHub, Oner Education, Shippacks, Connecting Seafarer' },
-    { id: 'backend', name: 'Backend', tools: 'NestJS, Node.js, microservices, WebSockets, JWT, OpenAPI', used: 'Leklok, Farm2Fork, HBL Banking System' },
-    { id: 'ai', name: 'Applied AI', tools: 'GPT-4o, Whisper, ElevenLabs, retrieval pipelines, FastAPI', used: 'Oner Education, Farm2Fork' },
-    { id: 'data', name: 'Data', tools: 'MongoDB, Firestore, Redis, Hyperledger Fabric', used: 'Leklok, Farm2Fork, HBL Banking System' },
-    { id: 'web', name: 'Web', tools: 'React, Next.js, TypeScript, GraphQL, Tailwind CSS', used: 'ScoreHub, Farm2Fork, HBL Banking System, Scents' },
-    { id: 'delivery', name: 'Delivery', tools: 'GitHub Actions, Docker (learning), App Store and Play Store releases', used: 'ScoreHub, Leklok, Oner Education' },
+    { id: 'mobile', name: 'Mobile', tools: ['Flutter', 'React Native', 'Riverpod', 'Firebase', 'LiveKit', 'RevenueCat'], used: usedIn('scorehub', 'oner-education', 'shippacks', 'seafarer') },
+    { id: 'backend', name: 'Backend', tools: ['NestJS', 'Node.js', 'Microservices', 'WebSockets', 'JWT', 'OpenAPI'], used: usedIn('leklok-backend', 'farm2fork', 'banking-system') },
+    { id: 'ai', name: 'Applied AI', tools: ['GPT-4o', 'Whisper', 'ElevenLabs', 'Retrieval pipelines', 'FastAPI'], used: usedIn('oner-education', 'farm2fork') },
+    { id: 'data', name: 'Data', tools: ['MongoDB', 'Firestore', 'Redis', 'Hyperledger Fabric'], used: usedIn('leklok-backend', 'farm2fork', 'banking-system') },
+    { id: 'web', name: 'Web', tools: ['React', 'Next.js', 'TypeScript', 'GraphQL', 'Tailwind CSS'], used: usedIn('scorehub', 'farm2fork', 'banking-system', 'zakis-essence') },
+    { id: 'delivery', name: 'Delivery', tools: ['GitHub Actions', 'Docker (learning)', 'App Store releases', 'Play Store releases'], used: usedIn('scorehub', 'leklok-backend', 'oner-education') },
 ];
 
 // ScoreHub's published base points: https://scorehubapp.com/how-scorehub-points-work

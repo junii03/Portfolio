@@ -1,11 +1,12 @@
 import { useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
-import { Color, ExtrudeGeometry, MathUtils, Shape } from 'three';
+import { Color, Euler, ExtrudeGeometry, MathUtils, Quaternion, Shape, Vector3 } from 'three';
 import { CENTER, parts } from '../constants/monogram';
 
 const TITANIUM = new Color('#b4b5b8');
 const GOLD = new Color('#d0a14f');
+const STEEL = new Color('#63646a'); // parts waiting their turn in the skills section
 const DEPTH = 0.85;
 const { clamp, damp, lerp, smoothstep } = MathUtils;
 
@@ -20,9 +21,13 @@ const BURST = {
 };
 // Portrait screens: final positions above and below the sentence instead of around it.
 const BURST_TALL = { web: [-1.6, 6.3], backend: [2, 7], mobile: [-2.2, 3.9], data: [-2, -3.7], delivery: [2, -4.9], ai: [-0.9, -6.6] };
-// Exploded-view depth for the skills section. Seen from the side, nearer parts shift left, so
-// depth follows left-to-right order and the mark fans out instead of tangling.
-const LAYER = { data: 1.7, web: 1.5, mobile: 0.6, backend: -0.3, ai: -1, delivery: -1.7 };
+// Skills: the chosen part flies this far toward the camera and grows to this height.
+const CAMERA = 16;
+const NEAR = 5;
+const CHOSEN = 4.4;
+const spot = new Vector3();
+const spin = new Quaternion();
+const tilt = new Euler();
 
 // Flat plates mirror a single point of the studio and look like paper. Bowing the normals very
 // slightly across each part, as real machined faces do, lets the light roll over them.
@@ -68,7 +73,9 @@ function buildParts() {
         geometry.computeBoundingBox();
         const c = geometry.boundingBox.getCenter(geometry.boundingBox.min.clone());
         geometry.translate(-c.x, -c.y, -c.z);
-        return { ...part, geometry, home: [c.x - CENTER[0], c.y - CENTER[1], 0] };
+        const box = geometry.boundingBox;
+        const grow = Math.min(2.8, CHOSEN / Math.max(box.max.x - box.min.x, box.max.y - box.min.y));
+        return { ...part, geometry, grow, home: [c.x - CENTER[0], c.y - CENTER[1], 0] };
     });
 }
 
@@ -81,17 +88,19 @@ function readPose(wide) {
     const hero = rect('top');
     if (on(hero)) {
         const t = clamp(-hero.top / (vh * 0.85), 0, 1);
-        return { id: 'top', x: 0, y: lerp(wide ? 0.15 : 0.14, 0, t), size: wide ? 0.82 : 0.8, rx: 0.08, ry: -0.32 + t * 0.3, burst: smoothstep(t, 0.05, 1), layer: 0 };
+        return { id: 'top', x: 0, y: lerp(wide ? 0.15 : 0.14, 0, t), size: wide ? 0.82 : 0.8, rx: 0.08, ry: -0.32 + t * 0.3, burst: smoothstep(t, 0.05, 1) };
     }
     const systems = rect('skills');
     if (on(systems)) {
-        const t = clamp((vh - systems.top) / vh, 0, 1);
-        return { id: 'skills', x: wide ? 0.24 : 0, y: wide ? 0 : 0.27, size: wide ? 0.7 : 0.62, rx: 0.22, ry: -0.6, burst: 0, layer: smoothstep(t, 0.25, 1) };
+        // Whole at both ends, apart in between, turning all the way through.
+        const t = clamp(-systems.top / (systems.height - vh), 0, 1);
+        const apart = smoothstep(t, 0.03, 0.13) * smoothstep(systems.bottom / vh, 0.4, 0.95);
+        return { id: 'skills', x: wide ? 0.23 : 0, y: wide ? 0 : 0.25, size: wide ? 0.74 : 0.56, rx: 0.12, ry: lerp(-0.75, 0.55, t), burst: apart * 0.42 };
     }
     const contact = rect('contact');
     if (on(contact)) {
         const t = clamp((vh - contact.top) / vh, 0, 1);
-        return { id: 'contact', x: 0, y: wide ? 0.17 : 0.14, size: wide ? 0.78 : 0.8, rx: 0.08, ry: lerp(-1.4, -0.3, t), burst: 1 - smoothstep(t, 0.2, 0.98), layer: 0 };
+        return { id: 'contact', x: 0, y: wide ? 0.17 : 0.14, size: wide ? 0.78 : 0.8, rx: 0.08, ry: lerp(-1.4, -0.3, t), burst: 1 - smoothstep(t, 0.2, 0.98) };
     }
     return null;
 }
@@ -127,7 +136,7 @@ function Mark({ activeRef, still, revealed, onReady }) {
         const go = (from, to, speed = 7) => (cut ? to : damp(from, to, speed, delta));
         const p = pose.current ?? target;
         const next = { id: target.id };
-        for (const k of ['x', 'y', 'size', 'rx', 'ry', 'burst', 'layer']) next[k] = go(p[k], target[k]);
+        for (const k of ['x', 'y', 'size', 'rx', 'ry', 'burst']) next[k] = go(p[k], target[k]);
         pose.current = next;
 
         const fit = Math.min(1, viewport.width / 6.6);
@@ -143,20 +152,27 @@ function Mark({ activeRef, still, revealed, onReady }) {
         g.rotation.set(turn.current.x * settle, turn.current.y * settle, 0);
 
         const inSkills = target.id === 'skills';
+        const around = wide || inSkills;
+        // In front of the mark, at the same place on screen, whatever the mark's own rotation
+        const depth = (CAMERA - NEAR) / CAMERA;
+        spot.set(g.position.x * depth, g.position.y * depth, NEAR).sub(g.position).divideScalar(g.scale.x).applyQuaternion(spin.copy(g.quaternion).invert());
         built.forEach((part, i) => {
             const m = meshes.current[i];
             const b = BURST[part.id];
             const chosen = inSkills && activeRef.current === part.id;
-            m.userData.lift = go(m.userData.lift ?? 0, chosen ? 1 : 0, 8);
+            m.userData.lift = go(m.userData.lift ?? 0, chosen ? 1 : 0, 5);
+            const lift = inSkills ? smoothstep(m.userData.lift, 0, 1) : 0;
             m.position.set(
-                lerp(part.home[0], wide ? part.home[0] + b.p[0] : BURST_TALL[part.id][0], next.burst),
-                lerp(part.home[1], wide ? part.home[1] + b.p[1] : BURST_TALL[part.id][1], next.burst) + m.userData.lift * 0.3,
-                (wide ? b.p[2] : 0) * next.burst + LAYER[part.id] * next.layer,
-            );
+                lerp(part.home[0], around ? part.home[0] + b.p[0] : BURST_TALL[part.id][0], next.burst),
+                lerp(part.home[1], around ? part.home[1] + b.p[1] : BURST_TALL[part.id][1], next.burst),
+                (around ? b.p[2] : 0) * next.burst,
+            ).lerp(spot, lift);
             m.rotation.set(b.r[0] * next.burst, b.r[1] * next.burst, b.r[2] * next.burst);
-            m.scale.z = Math.max(0.01, easeOut((it.t - 0.15 - i * INTRO.stagger) / INTRO.rise));
-            const gold = inSkills ? chosen : part.gold;
-            m.material.color.lerp(gold ? GOLD : TITANIUM, cut ? 1 : 1 - Math.exp(-9 * delta));
+            m.scale.setScalar(lerp(1, part.grow, lift));
+            m.scale.z *= Math.max(0.01, easeOut((it.t - 0.15 - i * INTRO.stagger) / INTRO.rise));
+            if (lift) m.quaternion.slerp(spin.setFromEuler(tilt.set(0.25, 0.75 + Math.sin(time * 0.6) * 0.3, 0.1)), lift);
+            const colour = inSkills ? (chosen ? GOLD : activeRef.current ? STEEL : TITANIUM) : part.gold ? GOLD : TITANIUM;
+            m.material.color.lerp(colour, cut ? 1 : 1 - Math.exp(-9 * delta));
         });
     });
 
@@ -177,7 +193,7 @@ export default function Monogram({ activeRef, running, still, revealed, onReady 
             frameloop={running ? 'always' : 'never'}
             dpr={[1, 1.75]}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-            camera={{ position: [0, 0, 16], fov: 28, near: 1, far: 40 }}
+            camera={{ position: [0, 0, CAMERA], fov: 28, near: 1, far: 40 }}
             eventSource={document.documentElement}
             eventPrefix="client"
         >

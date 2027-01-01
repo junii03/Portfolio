@@ -99,7 +99,7 @@ main { position: relative; z-index: 1; }
 
 [data-project="shippacks"] { --paper: #ff6b2c; --ink: #1a0b03; --tile: #1a0b03; --on-tile: #ff6b2c; --soft: #e9541a; }
 [data-project="seafarer"] { --paper: #0d55d8; --ink: #fff; --tile: #fff; --on-tile: #0d55d8; --soft: #0a43b0; }
-[data-project="scents"] { --paper: #efc9a4; --ink: #10291d; --tile: #10291d; --on-tile: #efc9a4; --soft: #d99a5b; }
+[data-project="zakis-essence"] { --paper: #efc9a4; --ink: #10291d; --tile: #10291d; --on-tile: #efc9a4; --soft: #d99a5b; }
 
 /* Projects */
 .proj { background: var(--paper); color: var(--ink); padding-block: var(--section); }
@@ -229,19 +229,21 @@ main { position: relative; z-index: 1; }
 .cs-art .liquid { fill: #c9852f; }
 .cs-art .label { fill: var(--paper); }
 
-/* Skills */
-.skills { min-height: 115svh; display: flex; align-items: center; padding-block: var(--section); }
-.skills-list { width: min(100%, 36rem); }
-.skills h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: 1.5rem; }
-.skills h3 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); }
-.skills button { background: none; border: 0; padding: 0.1em 0; letter-spacing: inherit; line-height: 1; cursor: pointer; text-align: left; color: #77776f; transition: color 0.3s, transform 0.5s var(--out); }
-.skills button:hover, .skills [data-open="true"] button { color: var(--carbon); }
-.skills [data-open="false"] button:hover { transform: translateX(0.15em); }
-.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--out); }
-[data-open="true"] > .fold { grid-template-rows: 1fr; }
-.fold > div { overflow: hidden; }
-.fold p { font-size: 1.125rem; max-width: 30em; }
-.fold .used { color: var(--stone); padding-bottom: 1.25rem; }
+/* Skills: text on the left, the monogram breaking apart behind it (the stage is fixed and dark here) */
+.skills { color: var(--ivory); }
+.skills > header { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.skills > header h2 { max-width: 5em; }
+.skills > header .links { margin-top: 2rem; max-width: 30rem; }
+.area { min-height: 115svh; }
+.area-in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem; }
+.area h3 { font-size: clamp(3.5rem, min(9.5vw, 19svh), 11rem); line-height: 0.88; letter-spacing: -0.045em; margin-left: -0.04em; }
+.tools { margin-top: 4svh; font-weight: 900; font-size: clamp(1.25rem, min(2.5vw, 4.4svh), 2.5rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--gold); }
+.used { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; max-width: 40rem; margin-top: 4.5svh; }
+.used span { flex-basis: 100%; }
+.used a { position: relative; isolation: isolate; display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.1rem; margin-left: 0.4rem; color: var(--ink); font-weight: 900; text-decoration: none; }
+.used a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); transform: skewX(var(--slant)); transition: transform 0.45s var(--out); }
+.used a:hover::before { transform: skewX(0); }
+.used a:focus-visible { outline-color: var(--ivory); }
 
 /* About */
 .about { background: var(--gold); padding-block: var(--section); min-height: 100lvh; }
@@ -451,13 +453,19 @@ main { position: relative; z-index: 1; }
     .lg-chain li + li::before { right: auto; left: 1.5rem; top: auto; bottom: 100%; width: 0.5rem; height: 1rem; }
     .lg-chain li[data-bad="true"] { transform: rotate(calc(0.6deg + var(--i) * 0.2deg)); }
     .panel-text { grid-template-columns: minmax(0, 1fr); }
-    .skills { align-items: flex-end; padding-top: 56svh; }
+    .skills > header { justify-content: flex-end; padding-bottom: 4rem; }
+    .area-in { justify-content: flex-end; padding-block: 48svh 2rem; }
+    .area h3 { font-size: clamp(3rem, 15vw, 7rem); }
+    .tools { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 1rem; }
+    .used { margin-top: 1.25rem; font-size: 1rem; }
     .jobs summary { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 479px) {
     .nav svg { height: 1.6rem; }
     .nav nav { gap: 0.85rem; font-size: 1rem; }
+    .used { gap: 0.5rem 0.6rem; }
+    .used a { padding-inline: 0.8rem; font-size: 0.9375rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -569,6 +577,16 @@ main { position: relative; z-index: 1; }
             .lg-chain li:nth-child(4) { --n: 3; }
             .lg-chain li:nth-child(5) { --n: 4; }
         }
+
+        /* Skills: the name runs in, the tools follow one by one, and it all clears before the next area */
+        .area { view-timeline: --area block; }
+        @keyframes run-in { from { transform: translateX(-60vw); } }
+        @keyframes step-in { from { transform: translateX(-3rem); opacity: 0; } }
+        @keyframes clear { to { opacity: 0; } }
+        .area :is(h3, .tools li, .used) { animation: step-in linear both; animation-timeline: --area; animation-range: entry calc(50% + 6% * var(--n, 0)) entry calc(70% + 6% * var(--n, 0)); }
+        .area .used { --n: 4; }
+        .area h3 { animation-name: run-in; animation-range: entry 20% entry 75%; }
+        .area-in { animation: clear linear both; animation-timeline: --area; animation-range: exit 20% exit 60%; }
 
         /* Panels */
         .panel { view-timeline: --art block; --from: entry 10%; --to: contain 30%; }
