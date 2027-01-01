@@ -6,9 +6,79 @@
 //   highlights  — big-number callouts under the hero
 //   diagram     — { type: 'flow' | 'tiles', title, items: [{ label, sub? }] }
 //   sections    — { heading, paragraphs?, bullets?: [{ title, text }] }
-//   image       — optional screenshot shown in a browser frame (+ imageSize)
+//   image       — optional wide screenshot (+ imageSize)
 
 export const caseStudies = [
+    {
+        slug: 'scorehub',
+        name: 'ScoreHub',
+        headline: 'Leading the React Native app behind a free football prediction game',
+        title: 'ScoreHub Case Study: React Native & Next.js',
+        description:
+            'How I lead the ScoreHub mobile app in React Native and build its Next.js website: football predictions, live scores, leaderboards and groups in ten languages.',
+        kind: 'Football prediction game · web, iOS and Android',
+        status: 'Live on web, iOS and Android',
+        role: 'Lead mobile developer · web developer',
+        period: 'Jan 2026 – Present',
+        stack: ['React Native', 'Next.js', 'React', 'TypeScript', 'GraphQL (Apollo)', 'Socket.IO', 'Redux Toolkit', 'Reanimated', 'Skia', 'Firebase', 'RevenueCat', 'Tailwind CSS'],
+        keywords: ['React Native lead', 'football prediction app', 'live scores', 'GraphQL', 'Socket.IO', 'Next.js', 'localization'],
+        links: [
+            { label: 'Visit the website', href: 'https://scorehubapp.com/' },
+            { label: 'App Store', href: 'https://apps.apple.com/app/id6754560432' },
+            { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.scorehub' },
+        ],
+        highlights: [
+            { value: '50K+', label: 'Players, as published on the ScoreHub website' },
+            { value: '45+', label: 'Football leagues covered' },
+            { value: '10', label: 'App languages, including Arabic' },
+        ],
+        diagram: {
+            type: 'flow',
+            title: 'How a prediction plays out',
+            items: [
+                { label: 'Predict', sub: 'Up to five calls on one match' },
+                { label: 'Follow', sub: 'Live scores and events over sockets' },
+                { label: 'Settle', sub: 'Fixed points, with a bonus for a perfect stack' },
+                { label: 'Climb', sub: 'Weekly, monthly and seasonal leaderboards' },
+            ],
+        },
+        sections: [
+            {
+                heading: 'Overview',
+                paragraphs: [
+                    'ScoreHub is a free football prediction game. Players call what will happen in a match, earn points when they are right, and climb leaderboards against friends and fans around the world. There is no betting and no money at stake.',
+                    'I have led the mobile app since January 2026. It reached the App Store that May. In June I started building the website too.',
+                ],
+            },
+            {
+                heading: 'What I work on',
+                bullets: [
+                    {
+                        title: 'Predictions and live scores',
+                        text: 'The flow for building a stack of predictions, and the match screens that follow it with scores, events, line-ups and statistics updating live over sockets.',
+                    },
+                    {
+                        title: 'Leaderboards, groups and rewards',
+                        text: 'Global and league rankings, private groups for friends and communities, and the tokens and badges players earn along the way.',
+                    },
+                    {
+                        title: 'Ten languages',
+                        text: 'English, Spanish, Portuguese, French, German, Italian, Turkish, Croatian, Bulgarian and Arabic, which also reads right to left.',
+                    },
+                    {
+                        title: 'Releases and upkeep',
+                        text: 'Store releases on both platforms, onboarding, notifications, in-app purchases and a dark theme, while keeping the app on current React Native versions.',
+                    },
+                ],
+            },
+            {
+                heading: 'On the web',
+                paragraphs: [
+                    'The website is a Next.js app that shares its GraphQL API, live updates and sign-in with the mobile app. I build features on both, so a player finds the same game wherever they open it.',
+                ],
+            },
+        ],
+    },
     {
         slug: 'oner-education',
         name: 'Oner Education',
