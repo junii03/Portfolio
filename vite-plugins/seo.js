@@ -163,8 +163,9 @@ function buildGraph(modified) {
                 description: p.description,
                 creator: { '@id': PERSON_ID },
                 keywords: p.frameworks.join(', '),
-                ...(p.href ? { url: p.href } : {}),
-                ...(p.image ? { image: abs(p.image) } : {}),
+                ...(p.caseStudy
+                    ? { '@id': `${caseUrl(p.caseStudy)}#project`, url: caseUrl(p.caseStudy), image: abs(caseImage(p.caseStudy)), ...(p.href ? { sameAs: p.href } : {}) }
+                    : p.href ? { url: p.href } : {}),
             },
         })),
     };
@@ -172,7 +173,7 @@ function buildGraph(modified) {
     return { '@context': 'https://schema.org', '@graph': [person, portrait, ogImage, website, page, works] };
 }
 
-function buildHead({ title, description, path = '/', graph, ogType = 'profile', keywords = SITE.keywords }) {
+function buildHead({ title, description, path = '/', graph, ogType = 'profile', keywords = SITE.keywords, image = SITE.ogImage, imageAlt = SITE.ogImageAlt }) {
     const url = `${SITE.url}${path}`;
     const home = path === '/';
     const metas = [
@@ -200,12 +201,12 @@ function buildHead({ title, description, path = '/', graph, ogType = 'profile', 
         `<meta property="og:description" content="${esc(description)}" />`,
         `<meta property="og:url" content="${url}" />`,
         `<meta property="og:locale" content="${SITE.locale}" />`,
-        `<meta property="og:image" content="${abs(SITE.ogImage)}" />`,
-        `<meta property="og:image:secure_url" content="${abs(SITE.ogImage)}" />`,
-        `<meta property="og:image:type" content="image/png" />`,
+        `<meta property="og:image" content="${abs(image)}" />`,
+        `<meta property="og:image:secure_url" content="${abs(image)}" />`,
+        `<meta property="og:image:type" content="image/jpeg" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
-        `<meta property="og:image:alt" content="${esc(SITE.ogImageAlt)}" />`,
+        `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
         ...(ogType === 'profile'
             ? [
                 `<meta property="profile:first_name" content="Muhammad Junaid" />`,
@@ -217,8 +218,8 @@ function buildHead({ title, description, path = '/', graph, ogType = 'profile', 
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:title" content="${esc(title)}" />`,
         `<meta name="twitter:description" content="${esc(description)}" />`,
-        `<meta name="twitter:image" content="${abs(SITE.ogImage)}" />`,
-        `<meta name="twitter:image:alt" content="${esc(SITE.ogImageAlt)}" />`,
+        `<meta name="twitter:image" content="${abs(image)}" />`,
+        `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`,
         jsonLd(graph),
     ];
     return metas.map((m) => `    ${m}`).join('\n');
@@ -282,6 +283,7 @@ ${SITE.resume ? `<p><a href="${SITE.resume}">Résumé</a></p>` : ''}
 }
 
 const caseUrl = (slug) => `${SITE.url}/projects/${slug}/`;
+const caseImage = (slug) => `/share/${slug}.jpg`;
 
 function buildCaseStudyGraph(cs, modified) {
     const url = caseUrl(cs.slug);
@@ -296,7 +298,7 @@ function buildCaseStudyGraph(cs, modified) {
                 description: cs.description,
                 inLanguage: SITE.language,
                 isPartOf: { '@id': WEBSITE_ID },
-                primaryImageOfPage: { '@id': `${SITE.url}/#primaryimage` },
+                primaryImageOfPage: { '@type': 'ImageObject', url: abs(caseImage(cs.slug)), width: 1200, height: 630 },
                 dateModified: modified,
                 mainEntity: { '@id': `${url}#project` },
                 breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -307,6 +309,7 @@ function buildCaseStudyGraph(cs, modified) {
                 name: cs.name,
                 headline: cs.headline,
                 description: cs.description,
+                image: abs(caseImage(cs.slug)),
                 keywords: [...cs.stack, ...cs.keywords].join(', '),
                 creator: { '@id': PERSON_ID },
                 author: { '@id': PERSON_ID },
@@ -351,6 +354,8 @@ function buildCaseStudyPage(cs, { cssTags, modified }) {
         graph: buildCaseStudyGraph(cs, modified),
         ogType: 'article',
         keywords: [cs.name, ...cs.keywords, SITE.name],
+        image: caseImage(cs.slug),
+        imageAlt: `${cs.name}, a project by ${SITE.name}`,
     });
     const facts = [
         ['Role', cs.role],
@@ -461,7 +466,7 @@ ${
 }
 
 function buildSitemap(modified) {
-    const images = [SITE.ogImage, SITE.portrait, ...projects.filter((p) => p.image).map((p) => p.image)];
+    const images = [SITE.ogImage, SITE.portrait];
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
@@ -478,6 +483,7 @@ ${caseStudies
     <lastmod>${modified}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>${abs(caseImage(c.slug))}</image:loc></image:image>
   </url>`,
     )
     .join('\n')}

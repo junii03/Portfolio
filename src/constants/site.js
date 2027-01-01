@@ -13,7 +13,7 @@ export const SITE = {
     tagline: 'Flutter, React Native & NestJS Software Engineer',
     title: 'Junaid Afzal – Flutter, React Native & NestJS Engineer',
     description:
-        'Junaid Afzal is a Lahore-based software engineer building Flutter & React Native apps and NestJS microservices. Explore projects, experience and résumé.',
+        'Junaid Afzal is a Lahore-based software engineer building Flutter & React Native apps and NestJS microservices. See ScoreHub, Farm2Fork and more case studies.',
     shortDescription:
         'Mobile & full-stack software engineer — Flutter, React Native, NestJS, AI and real-time apps.',
     keywords: [
@@ -38,8 +38,8 @@ export const SITE = {
     themeColorDark: '#f2f1eb',
     // Files in /public
     portrait: '/images/junaid-afzal.jpeg',
-    ogImage: '/og-image.png',
-    ogImageAlt: 'Junaid Afzal — Flutter, React Native and NestJS software engineer based in Lahore, Pakistan',
+    ogImage: '/share/home.jpg', // case studies use /share/<slug>.jpg
+    ogImageAlt: 'Junaid Afzal, software engineer: Flutter, React Native and NestJS',
     // Set to '/Junaid_Afzal_Resume.pdf' after exporting the updated résumé to public/ — links appear automatically.
     resume: null,
     // Search-engine / indexing verification (tokens are per-property; add the

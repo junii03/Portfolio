@@ -190,7 +190,7 @@ export default function App() {
                                 <div>
                                     <p>A free football prediction game with more than 50,000 players. I lead its React Native app and build its Next.js site, from live scores to leaderboards, in ten languages.</p>
                                     <p className="links">
-                                        <More href="/projects/scorehub/">Read the case study</More>
+                                        <More href="/projects/scorehub/">Read the ScoreHub case study</More>
                                         {byId(9).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
                                     </p>
                                 </div>
@@ -207,7 +207,7 @@ export default function App() {
                             <div>
                                 <p>A student-placement app used in 60+ countries. I brought its Flutter codebase up to date, then built an interview coach on my own: it records a student’s answer, transcribes it with Whisper and grades it with GPT-4o.</p>
                                 <p className="links">
-                                    <More href="/projects/oner-education/">Read the case study</More>
+                                    <More href="/projects/oner-education/">Read the Oner Education case study</More>
                                     <More href={byId(1).href}>Google Play</More>
                                 </p>
                             </div>
@@ -222,7 +222,7 @@ export default function App() {
                             <header>
                                 <h2>Leklok</h2>
                                 <p>An audio-first social platform. I owned the second version of its backend: three NestJS services, an ads pipeline, and the weighted ranking that decides what each listener hears next.</p>
-                                <p className="links"><More href="/projects/leklok-backend/">Read the case study</More></p>
+                                <p className="links"><More href="/projects/leklok-backend/">Read the Leklok case study</More></p>
                             </header>
                             <RankingDemo />
                         </div>
@@ -237,7 +237,7 @@ export default function App() {
                                 <div>
                                     <p>A marketplace that connects farmers directly with buyers. I lead development across web, mobile, backend, blockchain and AI. Every handover goes on a ledger, so nobody can quietly rewrite a crop’s history.</p>
                                     <p className="links">
-                                        <More href="/projects/farm2fork/">Read the case study</More>
+                                        <More href="/projects/farm2fork/">Read the Farm2Fork case study</More>
                                         {byId(3).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
                                     </p>
                                 </div>
