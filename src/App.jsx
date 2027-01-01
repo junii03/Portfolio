@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 're
 import ReactLenis from 'lenis/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import SceneBoundary from './components/SceneBoundary';
-import { ArrowUpRight } from './components/Icons';
+import More from './components/More';
+import OtherWork from './components/OtherWork';
 import { InterviewDemo, LedgerDemo, PredictionDemo, RankingDemo } from './components/Demos';
 import { about, certifications, education, experience, hero, projects, SITE, socials } from './constants';
 import { areas } from './constants/home';
@@ -24,15 +25,6 @@ const FlatMark = ({ className }) => (
         {parts.map((p) => <path key={p.id} d={toPath(p.outline)} pathLength="1" className={p.gold ? 'gold' : undefined} />)}
     </svg>
 );
-
-const More = ({ href, children }) => {
-    const external = href.startsWith('http');
-    return (
-        <a className="more" href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
-            {children}{external && <ArrowUpRight className="icon" />}
-        </a>
-    );
-};
 
 function Nav() {
     const [hidden, setHidden] = useState(false);
@@ -141,24 +133,6 @@ function Skills({ activeRef }) {
     );
 }
 
-const Shot = ({ id, className }) => {
-    const p = byId(id);
-    const href = p.caseStudy ? `/projects/${p.caseStudy}/` : p.href;
-    const Tag = href ? 'a' : 'div';
-    return (
-        <li className={className}>
-            <Tag {...(href && { href })} {...(href && !p.caseStudy && { target: '_blank', rel: 'noopener noreferrer' })}>
-                <span className="frame">
-                    <img src={p.image} alt={`${p.name} screens`} width={p.imageSize[0]} height={p.imageSize[1]} loading="lazy" decoding="async" />
-                </span>
-                <h3>{p.name} {href && <ArrowUpRight className="icon" />}</h3>
-            </Tag>
-            <p>{p.description}</p>
-            <p className="tech">{p.frameworks.join(', ')}</p>
-        </li>
-    );
-};
-
 export default function App() {
     const activeRef = useRef('mobile');
 
@@ -201,73 +175,71 @@ export default function App() {
                 </section>
 
                 <article id="work" className="proj score" data-project="scorehub">
-                    <div className="wrap">
-                        <header className="proj-head">
-                            <h2>ScoreHub</h2>
-                            <div>
-                                <p>A free football prediction game with more than 50,000 players. I lead its React Native app and build its Next.js site, from live scores to leaderboards, in ten languages.</p>
-                                <p className="links">
-                                    <More href="/projects/scorehub/">Read the case study</More>
-                                    {byId(9).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
-                                </p>
-                            </div>
-                        </header>
-                        <PredictionDemo />
+                    <div className="hold">
+                        <div className="wrap">
+                            <header className="proj-head">
+                                <h2>ScoreHub</h2>
+                                <div>
+                                    <p>A free football prediction game with more than 50,000 players. I lead its React Native app and build its Next.js site, from live scores to leaderboards, in ten languages.</p>
+                                    <p className="links">
+                                        <More href="/projects/scorehub/">Read the case study</More>
+                                        {byId(9).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
+                                    </p>
+                                </div>
+                            </header>
+                            <PredictionDemo />
+                        </div>
                     </div>
                 </article>
 
                 <article className="proj oner" data-project="oner-education">
-                    <header className="wrap proj-head">
-                        <h2>Oner Education</h2>
-                        <div>
-                            <p>A student-placement app used in 60+ countries. I brought its Flutter codebase up to date, then built an interview coach on my own: it records a student’s answer, transcribes it with Whisper and grades it with GPT-4o.</p>
-                            <p className="links">
-                                <More href="/projects/oner-education/">Read the case study</More>
-                                <More href={byId(1).href}>Google Play</More>
-                            </p>
-                        </div>
-                    </header>
-                    <InterviewDemo />
+                    <div className="hold">
+                        <header className="wrap proj-head">
+                            <h2>Oner Education</h2>
+                            <div>
+                                <p>A student-placement app used in 60+ countries. I brought its Flutter codebase up to date, then built an interview coach on my own: it records a student’s answer, transcribes it with Whisper and grades it with GPT-4o.</p>
+                                <p className="links">
+                                    <More href="/projects/oner-education/">Read the case study</More>
+                                    <More href={byId(1).href}>Google Play</More>
+                                </p>
+                            </div>
+                        </header>
+                        <InterviewDemo />
+                    </div>
                 </article>
 
                 <article className="proj leklok" data-project="leklok-backend">
-                    <div className="wrap leklok-grid">
-                        <header>
-                            <h2>Leklok</h2>
-                            <p>An audio-first social platform. I owned the second version of its backend: three NestJS services, an ads pipeline, and the weighted ranking that decides what each listener hears next.</p>
-                            <p className="links"><More href="/projects/leklok-backend/">Read the case study</More></p>
-                        </header>
-                        <RankingDemo />
+                    <div className="hold">
+                        <div className="wrap leklok-grid">
+                            <header>
+                                <h2>Leklok</h2>
+                                <p>An audio-first social platform. I owned the second version of its backend: three NestJS services, an ads pipeline, and the weighted ranking that decides what each listener hears next.</p>
+                                <p className="links"><More href="/projects/leklok-backend/">Read the case study</More></p>
+                            </header>
+                            <RankingDemo />
+                        </div>
                     </div>
                 </article>
 
                 <article className="proj farm" data-project="farm2fork">
-                    <div className="wrap">
-                        <header className="proj-head">
-                            <h2>Farm2Fork</h2>
-                            <div>
-                                <p>A marketplace that connects farmers directly with buyers. I lead development across web, mobile, backend, blockchain and AI. Every handover goes on a ledger, so nobody can quietly rewrite a crop’s history.</p>
-                                <p className="links">
-                                    <More href="/projects/farm2fork/">Read the case study</More>
-                                    {byId(3).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
-                                </p>
-                            </div>
-                        </header>
-                        <LedgerDemo />
+                    <div className="hold">
+                        <div className="wrap">
+                            <header className="proj-head">
+                                <h2>Farm2Fork</h2>
+                                <div>
+                                    <p>A marketplace that connects farmers directly with buyers. I lead development across web, mobile, backend, blockchain and AI. Every handover goes on a ledger, so nobody can quietly rewrite a crop’s history.</p>
+                                    <p className="links">
+                                        <More href="/projects/farm2fork/">Read the case study</More>
+                                        {byId(3).links.map((l) => <More key={l.href} href={l.href}>{l.label}</More>)}
+                                    </p>
+                                </div>
+                            </header>
+                            <LedgerDemo />
+                        </div>
                     </div>
                 </article>
 
-                <section className="others">
-                    <div className="wrap">
-                        <h2>Also shipped and built</h2>
-                        <ul>
-                            <Shot id={7} className="a" />
-                            <Shot id={8} className="b" />
-                            <Shot id={4} className="c" />
-                            <Shot id={5} className="d" />
-                        </ul>
-                    </div>
-                </section>
+                <OtherWork />
 
                 <Skills activeRef={activeRef} />
 

@@ -2,6 +2,7 @@
 // takes its colours from [data-project] in src/index.css.
 //   heroArt(slug)   one full-width drawing per project, used in its hero and in the "next project" band
 //   figures[name]   explanatory figures, chosen per project by `figures` in src/constants/caseStudies.js
+import { warp, weft } from '../src/constants/guilloche.js';
 import { wave } from '../src/constants/wave.js';
 import { interview, posts, teams } from '../src/constants/home.js';
 
@@ -56,10 +57,8 @@ function field() {
 
 // Guilloche, the interlaced line work printed on banknotes to make them hard to copy.
 function guilloche() {
-    const line = (f) => `<path class="thread" d="M${range(101).map((i) => `${i * 15} ${r(f(i / 100))}`).join('L')}"/>`;
-    const band = range(13).map((k) => line((t) => 200 + Math.sin(t * Math.PI * 7 + k * 0.24) * (70 + 90 * Math.sin(t * Math.PI * 2 + k * 0.1) ** 2)));
-    const back = range(13).map((k) => line((t) => 200 - Math.sin(t * Math.PI * 7 + k * 0.24) * (70 + 90 * Math.cos(t * Math.PI * 2 + k * 0.1) ** 2)));
-    return svg('0 0 1500 400', `<g class="weft">${band.join('')}</g><g class="warp">${back.join('')}</g>`);
+    const threads = (set) => set.map((d) => `<path class="thread" d="${d}"/>`).join('');
+    return svg('0 0 1500 400', `<g class="weft">${threads(weft)}</g><g class="warp">${threads(warp)}</g>`);
 }
 
 const art = { scorehub: pitch, 'oner-education': recording, 'leklok-backend': ridges, farm2fork: field, 'banking-system': guilloche };

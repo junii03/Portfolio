@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { events, interview, markets, posts, teams } from '../constants/home';
 import { wave } from '../constants/wave';
 
-// Scroll plays each demo until the visitor takes over. Returns [progress, stop]: progress runs 0 to 1 as
-// the element's centre climbs the screen, and is null once stopped or when motion is reduced.
+// Scroll plays each demo until the visitor takes over. Returns [progress, stop]: progress runs 0 to 1 while
+// the project is pinned (or, unpinned, as the element climbs the screen), and is null once stopped or when motion is reduced.
 function useScrub(ref) {
     const [progress, setProgress] = useState(null);
     const [active, setActive] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -13,9 +13,15 @@ function useScrub(ref) {
         let raf = 0;
         const measure = () => {
             raf = 0;
+            const screen = window.innerHeight;
+            const project = ref.current.closest('.proj').getBoundingClientRect();
+            // Pinned projects are about three screens tall; the last screen is the next one sliding over.
+            const pinned = project.height > screen * 2.5;
             const { top, height } = ref.current.getBoundingClientRect();
-            const centre = (top + height / 2) / window.innerHeight;
-            setProgress(Math.round(Math.min(1, Math.max(0, (0.95 - centre) / 0.5)) * 200) / 200);
+            const p = pinned
+                ? -project.top / ((project.height - screen * 2) * 0.88)
+                : (0.95 - (top + height / 2) / screen) / 0.5;
+            setProgress(Math.round(Math.min(1, Math.max(0, p)) * 200) / 200);
         };
         const queue = () => { raf ||= requestAnimationFrame(measure); };
         queue();
