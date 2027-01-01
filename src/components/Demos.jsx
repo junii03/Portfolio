@@ -2,8 +2,38 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { events, interview, markets, posts, teams } from '../constants/home';
 import { wave } from '../constants/wave';
 
+// Scroll plays each demo until the visitor takes over. Returns [progress, stop]: progress runs 0 to 1 as
+// the element's centre climbs the screen, and is null once stopped or when motion is reduced.
+function useScrub(ref) {
+    const [progress, setProgress] = useState(null);
+    const [active, setActive] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    useEffect(() => {
+        if (!active) return;
+        let raf = 0;
+        const measure = () => {
+            raf = 0;
+            const { top, height } = ref.current.getBoundingClientRect();
+            const centre = (top + height / 2) / window.innerHeight;
+            setProgress(Math.round(Math.min(1, Math.max(0, (0.95 - centre) / 0.5)) * 200) / 200);
+        };
+        const queue = () => { raf ||= requestAnimationFrame(measure); };
+        queue();
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', queue);
+            window.removeEventListener('resize', queue);
+        };
+    }, [active, ref]);
+
+    return [active ? progress : null, () => setActive(false)];
+}
+
 /* ---------- ScoreHub: call a match, then watch it settle under the real scoring rules ---------- */
 const BONUS = { 2: 1.25, 3: 1.5 };
+const SAMPLE = [{ minute: 11, side: 'home' }, { minute: 20, side: 'away' }, { minute: 67, side: 'home' }];
 const playMatch = () =>
     Array.from({ length: [0, 1, 2, 2, 3, 3, 4, 5][Math.floor(Math.random() * 8)] }, () => ({
         minute: 3 + Math.floor(Math.random() * 86),
@@ -20,10 +50,15 @@ function settle(id, pick, { home, away }, over) {
 
 export function PredictionDemo() {
     const [picks, setPicks] = useState({ result: 'home', goals: 'over', both: 'yes' });
-    const [goals, setGoals] = useState(null);
-    const [minute, setMinute] = useState(0);
+    const [played, setGoals] = useState(null);
+    const [clock, setMinute] = useState(0);
+    const stage = useRef(null);
+    const [scrub, stopScrub] = useScrub(stage);
+    const scrubbing = scrub !== null;
+    const minute = scrubbing ? Math.round(scrub * 90) : clock;
+    const goals = scrubbing ? (minute ? SAMPLE : null) : played;
     const over = minute >= 90;
-    const live = goals !== null && !over;
+    const live = !scrubbing && goals !== null && !over;
 
     useEffect(() => {
         if (!live) return;
@@ -39,15 +74,15 @@ export function PredictionDemo() {
     const results = Object.fromEntries(legs.map((m) => [m.id, goals ? settle(m.id, picks[m.id], score, over) : null]));
     const perfect = legs.every((m) => results[m.id]);
 
-    const reset = () => { setGoals(null); setMinute(0); };
+    const reset = () => { stopScrub(); setGoals(null); setMinute(0); };
     const pick = (id, value) => {
         reset();
         setPicks((p) => ({ ...p, [id]: p[id] === value ? null : value }));
     };
-    const kickOff = () => { setMinute(0); setGoals(playMatch()); };
+    const kickOff = () => { stopScrub(); setMinute(0); setGoals(playMatch()); };
 
     let verdict = legs.length < 2 ? 'Make at least two calls to build a stack.' : `Get all ${legs.length === 2 ? 'two' : 'three'} right for ${possible} points.`;
-    if (live) verdict = `${possible} points riding on this.`;
+    if (goals && !over) verdict = `${possible} points riding on this.`;
     if (over) verdict = perfect ? `Perfect stack. +${possible} points.` : `One miss sinks the stack. −${Math.round(possible / 2)} points.`;
     if (over && legs.filter((m) => !results[m.id]).length > 1) verdict = `The stack missed. −${Math.round(possible / 2)} points.`;
 
@@ -68,7 +103,7 @@ export function PredictionDemo() {
                     );
                 })}
             </div>
-            <div className="pd-match">
+            <div className="pd-match" ref={stage}>
                 <div className="pd-score">
                     <span>{teams.home}</span><b>{score.home}</b>
                     <b>{score.away}</b><span>{teams.away}</span>
@@ -77,7 +112,7 @@ export function PredictionDemo() {
                     {seen.map((g, i) => <i key={i} data-side={g.side} style={{ left: `${(g.minute / 90) * 100}%` }}><span>{g.minute}′</span></i>)}
                 </div>
                 <div className="pd-foot">
-                    <p role="status">{verdict}</p>
+                    <p role={scrubbing ? undefined : 'status'}>{verdict}</p>
                     <button type="button" className="btn" disabled={live || legs.length < 2} onClick={kickOff}>{live ? `${minute}′` : over ? 'Play another' : 'Kick off'}</button>
                 </div>
                 <p className="note">An invented match scored with ScoreHub’s published rules. The real game has more markets and stacks of up to five.</p>
@@ -88,7 +123,10 @@ export function PredictionDemo() {
 
 /* ---------- Oner Education: speech in, graded answer out ---------- */
 export function InterviewDemo() {
-    const [progress, setProgress] = useState(0.45);
+    const [position, setProgress] = useState(0.45);
+    const stage = useRef(null);
+    const [scrub, stopScrub] = useScrub(stage);
+    const progress = scrub ?? position;
     const [playing, setPlaying] = useState(false);
     const words = interview.answer.split(' ');
     const bars = useMemo(() => wave(3.4, 180), []);
@@ -111,12 +149,13 @@ export function InterviewDemo() {
     const isPlaying = playing && !done;
     const toggle = () => {
         if (isPlaying) return setPlaying(false);
-        if (done) setProgress(0);
+        stopScrub();
+        setProgress(done ? 0 : progress);
         setPlaying(true);
     };
 
     return (
-        <div className="iv">
+        <div className="iv" ref={stage}>
             <div className="iv-stage wrap">
                 <div>
                     <p className="iv-q">{interview.question}</p>
@@ -126,7 +165,7 @@ export function InterviewDemo() {
                         ))}
                     </p>
                 </div>
-                <div className="iv-grade" data-done={done} aria-live="polite">
+                <div className="iv-grade" data-done={done} aria-live={scrub === null ? 'polite' : 'off'}>
                     {done ? (
                         <>
                             <dl>
@@ -151,7 +190,7 @@ export function InterviewDemo() {
                     type="range" min="0" max="1000" value={Math.round(progress * 1000)}
                     aria-label="Position in the recorded answer"
                     aria-valuetext={`${Math.round(progress * 100)} percent heard`}
-                    onChange={(e) => { setPlaying(false); setProgress(e.target.value / 1000); }}
+                    onChange={(e) => { stopScrub(); setPlaying(false); setProgress(e.target.value / 1000); }}
                 />
             </div>
             <div className="wrap demo-foot">
@@ -167,8 +206,14 @@ export function InterviewDemo() {
 /* ---------- Leklok: re-weight the feed ---------- */
 const SIGNALS = [['fresh', 'Newest'], ['liked', 'Most liked'], ['close', 'People you follow']];
 
+const FROM = { fresh: 70, liked: 40, close: 20 };
+const TO = { fresh: 20, liked: 90, close: 45 };
+
 export function RankingDemo() {
-    const [weights, setWeights] = useState({ fresh: 70, liked: 40, close: 20 });
+    const [chosen, setWeights] = useState(FROM);
+    const stage = useRef(null);
+    const [scrub, stopScrub] = useScrub(stage);
+    const weights = scrub === null ? chosen : Object.fromEntries(SIGNALS.map(([k]) => [k, Math.round(FROM[k] + (TO[k] - FROM[k]) * scrub)]));
     const total = weights.fresh + weights.liked + weights.close || 1;
     const scored = posts
         .map((p) => ({ id: p.id, score: SIGNALS.reduce((s, [k]) => s + p[k] * weights[k], 0) / total }))
@@ -185,13 +230,13 @@ export function RankingDemo() {
                         <span>{label}</span><output>{weights[k]}</output>
                         <input
                             type="range" min="0" max="100" value={weights[k]} style={{ '--v': `${weights[k]}%` }}
-                            onChange={(e) => setWeights((w) => ({ ...w, [k]: +e.target.value }))}
+                            onChange={(e) => { stopScrub(); setWeights({ ...weights, [k]: +e.target.value }); }}
                         />
                     </label>
                 ))}
                 <p className="note">A simplified model with invented posts. The production weights stay with Leklok.</p>
             </fieldset>
-            <ul className="rk-feed">
+            <ul className="rk-feed" ref={stage}>
                 {posts.map((p, n) => {
                     const { place, score } = rank[p.id];
                     return (
@@ -209,7 +254,7 @@ export function RankingDemo() {
                     );
                 })}
             </ul>
-            <p className="sr" aria-live="polite">{`First in the feed: ${first.title}`}</p>
+            <p className="sr" aria-live={scrub === null ? 'polite' : 'off'}>{`First in the feed: ${first.title}`}</p>
         </div>
     );
 }
@@ -228,7 +273,12 @@ const seal = async (kgs) => {
 };
 
 export function LedgerDemo() {
-    const [count, setCount] = useState(3);
+    const [recorded, setRecorded] = useState(3);
+    const stage = useRef(null);
+    const [scrub, stopScrub] = useScrub(stage);
+    // Scrolling stops one short, so the visitor can record the delivery
+    const count = scrub === null ? recorded : 1 + Math.floor(scrub * 3);
+    const setCount = (n) => { stopScrub(); setRecorded(n); };
     const [kgs, setKgs] = useState(() => events.map(() => START_KG));
     const [sealed, setSealed] = useState([]);
     const [now, setNow] = useState([]);
@@ -254,7 +304,7 @@ export function LedgerDemo() {
 
     return (
         <div className="lg">
-            <ol className="lg-chain">
+            <ol className="lg-chain" ref={stage}>
                 {events.map((ev, i) => {
                     const on = i < count;
                     const bad = isBroken && on && i >= broken;
@@ -266,7 +316,7 @@ export function LedgerDemo() {
                                 <span className="sr">{`Weight recorded at “${ev.name}”, in kilograms`}</span>
                                 <input
                                     type="number" min="0" max="9999" value={kgs[i]} disabled={!on}
-                                    onChange={(e) => setKgs((k) => k.map((v, j) => (j === i ? e.target.value : v)))}
+                                    onChange={(e) => { setCount(count); setKgs((k) => k.map((v, j) => (j === i ? e.target.value : v))); }}
                                 />
                                 <span aria-hidden="true">kg</span>
                             </label>
@@ -276,12 +326,12 @@ export function LedgerDemo() {
                 })}
             </ol>
             <div className="lg-foot">
-                <p className="lg-status" role="status">{status}</p>
+                <p className="lg-status" role={scrub === null ? 'status' : undefined}>{status}</p>
                 <div className="actions">
                     {isBroken ? (
                         <button type="button" className="btn" onClick={reset}>Restore the original</button>
                     ) : count < events.length ? (
-                        <button type="button" className="btn" onClick={() => setCount((c) => c + 1)}>{`Record “${events[count].name}”`}</button>
+                        <button type="button" className="btn" onClick={() => setCount(count + 1)}>{`Record “${events[count].name}”`}</button>
                     ) : (
                         <button type="button" className="btn" onClick={() => setCount(1)}>Start again</button>
                     )}

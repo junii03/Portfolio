@@ -112,7 +112,8 @@ main { position: relative; z-index: 1; }
 .pd legend span { font-weight: 400; font-size: 1rem; letter-spacing: 0; }
 .pd fieldset > div { display: flex; gap: 0.5rem; }
 .pd fieldset button { flex: 1; min-height: 3.25rem; padding: 0 0.5rem; border: 0; background: #98090f; color: #fff; cursor: pointer; transition: background 0.3s, color 0.3s; }
-.pd fieldset button:hover:enabled { background: #7c0a0f; }
+.pd fieldset button[aria-pressed="false"]:hover:enabled { background: #7c0a0f; }
+.pd fieldset button[aria-pressed="true"]:not([data-result]):hover:enabled { background: #ffdcd8; }
 .pd fieldset button[aria-pressed="true"] { background: #fff; color: #7c0a0f; font-weight: 900; }
 .pd fieldset button[data-result="true"] { background: #0d5c36; color: #fff; }
 .pd fieldset button[data-result="false"] { background: #2a0305; color: #fff; text-decoration: line-through; text-decoration-thickness: 2px; }
@@ -481,6 +482,31 @@ main { position: relative; z-index: 1; }
         .cs-next .cs-art .move { animation: draw linear both; }
         .cs-art :is(.ball, .heard, .ridge, .rows, .weft, .warp), .cs-next .cs-art .move { animation-timeline: --art; animation-range: var(--from) var(--to); }
         .cs-next .cs-art :is(.heard, .ridge, .rows, .weft, .warp) { animation-direction: reverse; }
+
+        /* Homepage projects: names travel in and the demos build; useScrub in Demos.jsx then plays them */
+        @keyframes travel { from { translate: -22vw 0; } }
+        @keyframes climb { from { translate: 0 var(--by, 5rem); } }
+        @keyframes swell { from { scale: 1 0.08; } }
+        .proj { overflow-x: clip; view-timeline: --proj block; }
+        .proj header h2 { animation: travel linear both; animation-timeline: --proj; animation-range: entry 0% cover 30%; }
+        .pd fieldset > div { animation: fill-in linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+        .pd-score { view-timeline: --score block; }
+        .pd-score b { animation: climb linear both; animation-timeline: --score; animation-range: entry 0% cover 35%; }
+        .pd-score b + b { --by: 11rem; }
+        .iv-bars { animation: swell linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+        .rk-feed { view-timeline: --feed block; }
+        .rk-feed li { --n: 0; animation: fill-in linear both; animation-timeline: --feed; animation-range: cover calc(2% + 6% * var(--n)) cover calc(16% + 6% * var(--n)); }
+        .rk-feed li:nth-child(2) { --n: 1; }
+        .rk-feed li:nth-child(3) { --n: 2; }
+        .rk-feed li:nth-child(4) { --n: 3; }
+        .rk-feed li:nth-child(5) { --n: 4; }
+        .lg-chain li { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+        @media (min-width: 900px) {
+            .lg-chain li:nth-child(2) { --by: 7rem; }
+            .lg-chain li:nth-child(3) { --by: 9rem; }
+            .lg-chain li:nth-child(4) { --by: 11rem; }
+            .lg-chain li:nth-child(5) { --by: 13rem; }
+        }
 
         /* Figures: each part builds as it enters the screen */
         .mt-track i, .an-scores i, .an-wave, .wr-bar, .gt li { animation: fill-in linear both; animation-timeline: view(); animation-range: entry 0% cover 16%; }
