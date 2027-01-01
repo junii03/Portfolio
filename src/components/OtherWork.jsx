@@ -86,7 +86,7 @@ export default function OtherWork() {
                                         <p className="tech">{p.frameworks.join(', ')}</p>
                                         {(p.caseStudy || link) && (
                                             <p className="links">
-                                                {p.caseStudy && <More href={`/projects/${p.caseStudy}/`}>Read the case study</More>}
+                                                {p.caseStudy && <More href={`/projects/${p.caseStudy}/`}>Read the {p.name} case study</More>}
                                                 {link && <More href={p.href}>{link}</More>}
                                             </p>
                                         )}

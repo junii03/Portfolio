@@ -8,6 +8,7 @@
  */
 
 import { SITE } from '../src/constants/site.js';
+import { caseStudies } from '../src/constants/caseStudies.js';
 
 const BASE_URL = (process.env.BASE_URL || SITE.url).replace(/\/$/, '');
 const KEY = process.env.INDEXNOW_KEY || SITE.indexNowKey;
@@ -37,7 +38,7 @@ async function submit(urlList) {
         return;
     }
     try {
-        const urlList = [`${BASE_URL}/`];
+        const urlList = [`${BASE_URL}/`, ...caseStudies.map((c) => `${BASE_URL}/projects/${c.slug}/`)];
         console.log(`[IndexNow] Submitting ${urlList.length} url(s) for ${BASE_URL} ...`);
         await submit(urlList);
         console.log('[IndexNow] Submission successful.');
